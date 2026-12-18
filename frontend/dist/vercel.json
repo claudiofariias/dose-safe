@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://dose-safe.onrender.com/api/:path*"
+    }
+  ]
+}
