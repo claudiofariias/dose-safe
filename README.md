@@ -1,6 +1,6 @@
 # Dose Safe 1.9.0 — protótipo acadêmico (TCC)
 
-Aplicação local de apoio **educacional** à elaboração e à análise determinística de prescrições. Contém cadastro de pacientes, catálogo de 100 medicamentos, triagem preliminar de alergias/interações/condições, posologia por apresentação, cálculo aritmético da dispensação quando possível, análise final automática, histórico e PDF acadêmico.
+Aplicação web responsiva de apoio **educacional** à elaboração e à análise determinística de prescrições. Contém cadastro de pacientes, catálogo de 100 medicamentos, triagem preliminar de alergias/interações/condições, posologia por apresentação, cálculo aritmético da dispensação quando possível, análise final automática, histórico e PDF acadêmico.
 
 **Limite obrigatório:** não é dispositivo médico, não está clinicamente validado, não autoriza prescrição real e não substitui avaliação profissional. Ausência de alerta significa apenas que **nenhuma regra cadastrada identificou risco**, não que a associação ou dose seja segura.
 
@@ -26,7 +26,15 @@ Na primeira execução, o SQLite é criado automaticamente em `dose_safe.db`, co
 
 Se tiver pacientes ou prescrições próprios, pare o servidor, **faça uma cópia de segurança** de `dose_safe.db` e copie esse arquivo para a nova pasta `dose-safe/` antes de iniciar. O ZIP **não inclui o banco preexistente** para evitar distribuição de informações pessoais ou sobrescrita acidental.
 
-Configurações úteis: `DOSE_SAFE_DB_PATH`, `DOSE_SAFE_PORT` ou `PORT`, `DOSE_SAFE_HOST`. Em produção, `DOSE_SAFE_PRODUCTION=1` exige `DOSE_SAFE_ADMIN_EMAIL` e `DOSE_SAFE_ADMIN_PASSWORD` (12+ caracteres), habilita cookies seguros e HSTS e não popula dados de demonstração. Para uso em rede, implante atrás de HTTPS e revise o ambiente e a segurança operacional; este pacote não é certificação para produção clínica.
+Configurações úteis: `DOSE_SAFE_DB_PATH`, `DOSE_SAFE_PORT` ou `PORT`, `DOSE_SAFE_HOST`. Na primeira inicialização de um banco vazio em produção, `DOSE_SAFE_PRODUCTION=1` exige `DOSE_SAFE_ADMIN_EMAIL` e `DOSE_SAFE_ADMIN_PASSWORD` (12+ caracteres), habilita cookies seguros e HSTS e não popula dados de demonstração. Para uso em rede, implante atrás de HTTPS e revise o ambiente e a segurança operacional; este pacote não é certificação para produção clínica.
+
+## Publicação e interface desktop
+
+A aplicação serve a interface mobile, tablet e desktop pela mesma URL. Em desktop há navegação lateral e, em telas largas, a prescrição apresenta a análise de segurança ao lado da composição. Nenhuma regra farmacológica foi alterada.
+
+- **Render:** siga `docs/DEPLOY_RENDER.md`; `render.yaml` já configura um serviço Python e o health check. O plano gratuito não preserva o SQLite entre reinicializações; a alternativa com disco pago é documentada.
+- **Vercel:** opcional; o proxy antigo para Railway foi removido. O guia explica como configurar o endereço real do Render caso deseje manter o frontend na Vercel.
+- **Arquitetura e TCC:** consulte `docs/ARQUITETURA.md`, `docs/TEXTO_MONOGRAFIA_SECAO_3_3.md` e `docs/VALIDACAO.md`. A arquitetura é um **monólito modular em camadas**, com extração dos casos de uso de prescrição e da persistência, sem alterar a versão 1.9.0.
 
 ## Prescrição e alertas
 
@@ -44,7 +52,7 @@ O app mantém os avisos de cobertura, mas evita duplicá-los entre triagem e res
 |---|---|
 | Catálogo de medicamentos | 100 medicamentos genéricos inventariados |
 | Interações medicamentosas de referência | 23 pares cadastrados |
-| Grupos de condições clínicas | 5 grupos de regras/alertas |
+| Grupos de condições clínicas | 5 regras de alerta em 3 grupos (gestação, doença renal e diabetes) |
 | Posologia | 5 apresentações com referências documentais; 3 possuem comparação orientativa automática (dipirona comprimido 500 mg, dipirona solução oral 50 mg/mL e paracetamol solução oral 200 mg/mL) |
 | Regras clínicas provenientes de revisão de bulas Anvisa | 0 ativadas em `anvisa/regras_clinicas.json` |
 
@@ -57,11 +65,17 @@ python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s anvisa -p 'test_*.py' -v
 ```
 
-Também é possível verificar a sintaxe dos arquivos JavaScript com `node --check` (Node.js é opcional, apenas para desenvolvimento/teste).
+Também é possível verificar a sintaxe dos módulos JavaScript com `node --input-type=module --check < caminho/arquivo.js` (Node.js é opcional, apenas para desenvolvimento/teste).
 
-## Estrutura
+A revisão mantém os 86 testes originais, todos aprovados localmente após a reorganização; execute `python qa/smoke_render.py` para verificar adicionalmente a inicialização em modo produção e a API com banco temporário. Veja `docs/VALIDACAO.md` para limites e evidências.
 
-- `server.py`: API HTTP, SQLite, migração/inicialização, endpoints e arquivos estáticos.
+## Estrutura — monólito modular em camadas (versão 1.9.0)
+
+- `server.py`: ponto de entrada, inicialização e composição; mantém a forma anterior de executar o aplicativo.
+- `app/interfaces/http.py`: adaptador HTTP, autenticação, rotas JSON e arquivos estáticos; algumas operações de cadastro e administração ainda fazem SQL diretamente, mantidas por compatibilidade.
+- `app/application/prescriptions.py`: coordenação dos casos de uso de triagem, análise e confirmação da prescrição.
+- `app/infrastructure/sqlite_store.py`: conexão, estrutura e inicialização idempotente do banco SQLite.
+- `app/infrastructure/prescription_repository.py`: autorização e persistência transacional de prescrições.
 - `config.py`, `common.py`, `security.py`, `validators.py`: configuração, segurança e validações.
 - `analysis.py`, `clinical_rules.py`, `dose_reference_screening.py`: avaliação de interações, condições e referências.
 - `receipt_pdf.py`: PDF acadêmico sem dependências externas.

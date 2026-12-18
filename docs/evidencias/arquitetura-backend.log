@@ -1,0 +1,41 @@
+test_adesao_de_outro_usuario_nao_vaza (test_api_seguranca.AcessoEntreUsuariosTest.test_adesao_de_outro_usuario_nao_vaza) ... ok
+test_adesao_exige_prescricao_do_mesmo_paciente (test_api_seguranca.AcessoEntreUsuariosTest.test_adesao_exige_prescricao_do_mesmo_paciente) ... ok
+test_paciente_e_pdf_de_outro_usuario (test_api_seguranca.AcessoEntreUsuariosTest.test_paciente_e_pdf_de_outro_usuario) ... ok
+test_sem_sessao (test_api_seguranca.AcessoEntreUsuariosTest.test_sem_sessao) ... ok
+test_cadastro_de_usuario (test_api_seguranca.EntradasInvalidasTest.test_cadastro_de_usuario) ... ok
+test_corpo_json_nao_objeto (test_api_seguranca.EntradasInvalidasTest.test_corpo_json_nao_objeto) ... ok
+test_id_nao_numerico_nao_gera_500 (test_api_seguranca.EntradasInvalidasTest.test_id_nao_numerico_nao_gera_500) ... ok
+test_paciente_invalido (test_api_seguranca.EntradasInvalidasTest.test_paciente_invalido) ... ok
+test_paciente_legado_com_dado_invalido_nao_derruba_analise (test_api_seguranca.EntradasInvalidasTest.test_paciente_legado_com_dado_invalido_nao_derruba_analise) ... ok
+test_paciente_valido_e_edicao_parcial (test_api_seguranca.EntradasInvalidasTest.test_paciente_valido_e_edicao_parcial) ... ok
+test_cabecalhos_e_rotas (test_api_seguranca.EstaticosTest.test_cabecalhos_e_rotas) ... ok
+test_429_apos_falhas_repetidas (test_api_seguranca.LoginHttpTest.test_429_apos_falhas_repetidas) ... ok
+test_bloqueio_e_liberacao (test_api_seguranca.LoginThrottleTest.test_bloqueio_e_liberacao) ... ok
+test_producao_nao_semeia_pacientes_demo (test_api_seguranca.ProducaoTest.test_producao_nao_semeia_pacientes_demo) ... ok
+test_alergia_alias_aas (test_clinico.AlergiasECondicoesTest.test_alergia_alias_aas) ... ok
+test_alergia_por_classe_do_catalogo (test_clinico.AlergiasECondicoesTest.test_alergia_por_classe_do_catalogo) ... ok
+test_alergia_sem_acento_ou_caixa (test_clinico.AlergiasECondicoesTest.test_alergia_sem_acento_ou_caixa) ... ok
+test_busca_de_medicamento_ignora_acento_e_curinga (test_clinico.AlergiasECondicoesTest.test_busca_de_medicamento_ignora_acento_e_curinga) ... ok
+test_condicoes_usam_palavra_inteira (test_clinico.AlergiasECondicoesTest.test_condicoes_usam_palavra_inteira) ... ok
+test_condicoes_verdadeiras_continuam_detectadas (test_clinico.AlergiasECondicoesTest.test_condicoes_verdadeiras_continuam_detectadas) ... ok
+test_interacao_detectada_entre_medicamento_ativo_e_novo (test_clinico.AlergiasECondicoesTest.test_interacao_detectada_entre_medicamento_ativo_e_novo) ... ok
+test_termo_curto_nao_casa_por_substring (test_clinico.AlergiasECondicoesTest.test_termo_curto_nao_casa_por_substring) ... ok
+test_comprimidos (test_clinico.DispensacaoTest.test_comprimidos) ... ok
+test_entradas_invalidas (test_clinico.DispensacaoTest.test_entradas_invalidas) ... ok
+test_frascos_arredonda_para_cima (test_clinico.DispensacaoTest.test_frascos_arredonda_para_cima) ... ok
+test_semanal_e_dose_unica (test_clinico.DispensacaoTest.test_semanal_e_dose_unica) ... ok
+test_alergia_critica_impede_gravacao_mesmo_revisada (test_clinico.PrescricaoTest.test_alergia_critica_impede_gravacao_mesmo_revisada) ... ok
+test_alerta_moderado_exige_revisao_antes_de_gravar (test_clinico.PrescricaoTest.test_alerta_moderado_exige_revisao_antes_de_gravar) ... ok
+test_dipirona_dose_excessiva_sem_indicacao_bloqueia_na_api (test_clinico.PrescricaoTest.test_dipirona_dose_excessiva_sem_indicacao_bloqueia_na_api) ... ok
+test_dipirona_pediatrica_sem_indicacao_bloqueia_na_api (test_clinico.PrescricaoTest.test_dipirona_pediatrica_sem_indicacao_bloqueia_na_api) ... ok
+test_dose_acima_do_teto_bloqueia (test_clinico.PrescricaoTest.test_dose_acima_do_teto_bloqueia) ... ok
+test_interacao_grave_impede_gravacao_mesmo_revisada (test_clinico.PrescricaoTest.test_interacao_grave_impede_gravacao_mesmo_revisada) ... ok
+test_medicamento_repetido_e_valores_nao_finitos (test_clinico.PrescricaoTest.test_medicamento_repetido_e_valores_nao_finitos) ... ok
+test_quantidade_desatualizada_e_rejeitada (test_clinico.PrescricaoTest.test_quantidade_desatualizada_e_rejeitada) ... ok
+test_regras_de_administracao (test_clinico.PrescricaoTest.test_regras_de_administracao) ... ok
+test_salvar_versionar_e_gerar_pdf (test_clinico.PrescricaoTest.test_salvar_versionar_e_gerar_pdf) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 6.881s
+
+OK

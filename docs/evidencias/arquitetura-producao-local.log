@@ -1,0 +1,2 @@
+PASS: modo produção, health 1.9.0, arquivos estáticos, conta demo ausente, cadastro/login, cookie seguro, catálogo, paciente, bloqueio HTTP 409 e PDF autenticado.
+PASS: dados e PDF preservados após reiniciar com o mesmo arquivo SQLite; logout invalida sessão.

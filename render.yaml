@@ -1,0 +1,21 @@
+# Demonstração acadêmica gratuita. SQLite NÃO persiste em reinicializações.
+# Para disco persistente, veja docs/DEPLOY_RENDER.md antes de criar o serviço.
+services:
+  - type: web
+    name: dose-safe
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q app server.py config.py common.py security.py validators.py analysis.py clinical_rules.py dose_reference_screening.py receipt_pdf.py errors.py
+    startCommand: python -u server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: DOSE_SAFE_PRODUCTION
+        value: '1'
+      - key: DOSE_SAFE_HOST
+        value: 0.0.0.0
+      - key: DOSE_SAFE_ADMIN_EMAIL
+        sync: false
+      - key: DOSE_SAFE_ADMIN_PASSWORD
+        sync: false
+      - key: DOSE_SAFE_DB_PATH
+        value: /opt/render/project/src/data/dose_safe.db

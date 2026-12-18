@@ -1,0 +1,145 @@
+/* Dose Safe 1.9.0 — camada de apresentação responsiva.
+   A folha original conserva o desenho móvel. Nenhuma regra de análise é definida aqui. */
+.desktop-nav-brand, .desktop-nav-footer, .desktop-nav-label,
+.nav .desktop-nav-only, .auth-desktop-intro { display: none; }
+.auth-brand-panel { display: contents; }
+
+/* Tablets: viewport real, não uma moldura de telefone. */
+@media (min-width: 640px) {
+  #root { padding: 0; align-items: stretch; }
+  body::after { content: none !important; display: none !important; }
+  .phone, .app-phone, .auth-phone {
+    width: 100% !important; max-width: none !important;
+    height: 100dvh !important; max-height: 100dvh !important;
+    border-radius: 0 !important; box-shadow: none;
+  }
+  .app-phone > .screen { padding: 0 32px 104px; scrollbar-width: thin; }
+  .app-phone > .screen::-webkit-scrollbar { display: block; width: 9px; }
+  .app-phone > .screen::-webkit-scrollbar-thumb { background: #b7c9df; border-radius: 8px; }
+  .app-phone > .screen > :not(.logo-mini):not(.modal-wrap):not(.logout-modal-wrap) { margin-inline: auto; max-width: 820px; }
+  .auth-phone > .login { padding-inline: max(24px, calc((100% - 440px)/2)); }
+  .auth-phone > .login .demo-details { margin-top: 24px; }
+  .patients-card { height: auto; min-height: 220px; }
+  .patient-row { height: auto; min-height: 70px; }
+  .patient-name, .patient-meta { overflow-wrap: anywhere; }
+  .toast { max-width: min(480px, calc(100vw - 32px)); }
+  .modal { width: min(460px, 100%); }
+  .logout-modal { width: min(380px, 100%) !important; }
+  .logout-modal h2 { max-width: none !important; }
+}
+
+/* Desktop: navegação persistente, conteúdo com largura de leitura, formulários reais. */
+@media (min-width: 900px) {
+  :root { --desktop-nav-width: 232px; }
+  .app-phone { display: grid; grid-template-columns: var(--desktop-nav-width) minmax(0,1fr); background: #f2f6fb; }
+  .app-phone.no-nav { grid-template-columns: minmax(0,1fr); }
+  .app-phone > .screen {
+    grid-column: 2; grid-row: 1; position: relative;
+    padding: 26px clamp(24px,3vw,48px) 48px;
+    background: #f2f6fb;
+  }
+  .app-phone.no-nav > .screen { grid-column: 1; }
+  .app-phone > .screen > .logo-mini { display: none; }
+  .app-phone > .screen > :not(.logo-mini):not(.modal-wrap):not(.logout-modal-wrap) { max-width: 1160px; }
+  .app-phone > .screen > .clinical-form-screen { max-width: 850px !important; }
+  .app-phone > .screen > .profile, .app-phone > .screen > .calculator { max-width: 760px !important; }
+  .app-phone > .nav {
+    grid-column: 1; grid-row: 1; position: relative !important;
+    inset: auto !important; height: 100%; min-height: 0;
+    width: 100% !important; padding: 26px 15px 18px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    border-radius: 0; border-right: 1px solid #d5e0ee; box-shadow: none;
+    background: white; overflow-y: auto; z-index: 3 !important;
+  }
+  .desktop-nav-brand { display: flex; align-items: center; gap: 10px; margin: 0 5px 26px; color: var(--navy); }
+  .desktop-nav-brand img { width: 38px; height: 42px; }
+  .desktop-nav-brand strong { font-size: 19px; display: block; }
+  .desktop-nav-brand small { font-size: 11px; color: #526782; display: block; }
+  .nav button, .nav .desktop-nav-only { display: flex; flex-shrink: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; padding: 0 12px; min-height: 48px; height: auto; font-size: 13px; color: #30466b; font-weight: 650; }
+  .nav .nav-icon { width: 24px; height: 24px; flex-shrink: 0; }
+  .nav button.active { background: #1e3a8a; color: white; }
+  .nav button:not(.active):hover { background: #eaf1fb; }
+  .nav .mobile-nav-label { display: none; }
+  .nav .desktop-nav-label { display: inline; }
+  .desktop-nav-footer { display: grid; gap: 5px; margin-top: auto; padding: 18px 8px 0; border-top: 1px solid #dce5f0; color: #405575; font-size: 12px; }
+  .desktop-nav-footer small { font-size: 11px; line-height: 1.5; }
+  .dashboard, .rx, .form-screen, .history, .alerts, .calculator, .patient-detail, .profile { padding-top: 0; }
+  .app-phone .back { position: static; transform: none; margin: 0 0 12px; display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; background: white; border: 1px solid #cbd9eb; border-radius: 8px; color: var(--navy); font-size: 25px; line-height: 1; }
+  .title, .alerts-title, .patient-form-title, .patient-detail-title { font-size: clamp(25px, 2.4vw, 32px); color: var(--navy); margin: 0 0 18px; line-height: 1.2; }
+  .card, .rx-ux-safety { border: 1px solid #d9e4f2; border-radius: 14px; box-shadow: 0 3px 12px rgba(2,25,76,.055); }
+  .card.panel, .form-card, .rx .section, .history-item { padding: 20px; }
+  .label { font-size: 14px; }
+  .input, .select, .textarea { font-size: 14px; min-height: 42px; }
+  .btn { min-height: 42px; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #177baf; outline-offset: 3px; }
+  .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .dashboard > .subtitle, .dashboard > .hello { grid-column: 1/-1; margin: 0; }
+  .dashboard > .datebar { grid-column: 1/-1; margin: 0; max-width: 360px; background: white; }
+  .dashboard > .metric { grid-column: 1; margin: 0; min-height: 160px; height: auto; }
+  .dashboard > .patients-card { grid-column: 2; grid-row: 4 / span 2; margin: 0; }
+  .dashboard > .add-patient { grid-column: 1; margin: 0; }
+  .metric-right { padding-top: 0; }
+  .patients-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 340px),1fr)); gap: 16px; }
+  .history-list { gap: 16px; }
+  .history-item { overflow-wrap: anywhere; }
+  .clinical-check-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .clinical-form-screen .form-card { gap: 14px; }
+  .clinical-radio-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 190px),1fr)); }
+  .clinical-help, .clinical-disclaimer, .clinical-rx-line { font-size: 13px; }
+  .patient-detail .detail-card { margin-top: 16px; }
+  .profile .prefs { margin-top: 24px; }
+  .profile .profile-logout { max-width: 330px; }
+  .rx .section { height: auto !important; min-height: 0 !important; max-height: none !important; margin-top: 0; }
+  .rx .rx-dose-field, .rx .rx-dose-field .input, .rx .rx-dose-field .select { font-size: 14px; }
+  .rx .rx-detailed-item { padding: 16px; }
+  .rx .rx-dose-grid { gap: 12px; }
+  .rx-ux-safety { padding: 18px; }
+  .rx-academic-note, .rx-screen-hint, .rx-dispense-hint { font-size: 12px; }
+  .app-phone .logout-modal-wrap { position: fixed !important; }
+  .auth-phone > .login {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: center; gap: clamp(28px,6vw,100px);
+    padding: 48px clamp(36px,7vw,120px); min-height: 0 !important;
+  }
+  .auth-brand-panel { display: grid; gap: 24px; max-width: 490px; justify-items: start; }
+  .login-figma .login-logo, .register-screen .register-logo { margin: 0 !important; width: min(330px,100%) !important; max-width: 100% !important; height: 95px !important; }
+  .auth-desktop-intro { display: block; color: #fff; }
+  .auth-desktop-intro h1 { font-size: clamp(28px,3.5vw,48px); line-height: 1.12; margin: 0 0 16px; }
+  .auth-desktop-intro p { font-size: 17px; color: #e4edff; line-height: 1.6; margin-bottom: 24px; }
+  .auth-desktop-intro small { display: block; line-height: 1.5; color: #c9dbf4; }
+  .login-form, .register-step { width: 100%; max-width: 460px; justify-self: center; padding: 30px; border: 1px solid #6981ae; border-radius: 20px; background: rgba(2,25,76,.8); }
+  .login-form::before { content: 'Acessar sua conta'; color: #fff; font-size: 24px; font-weight: 700; display: block; margin: 0 0 24px; }
+  .register-title, .register-access-title { margin: 0 0 22px; font-size: 26px; }
+  .register-screen > .back-light { position: absolute; top: 15px; left: 20px; }
+  .login .input { min-height: 48px; height: 48px; }
+  .register-confirm { margin-top: 8px; }
+  .auth-phone > .login::-webkit-scrollbar { display: block; }
+}
+
+/* Painel de segurança ao lado da composição: mantém o mesmo DOM e estado React.
+   Se houver muitos alertas, o painel rola internamente, sem esconder os controles. */
+@media (min-width: 1180px) {
+  .rx { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 16px 20px; align-items: start; }
+  .rx > .back { grid-column: 1/-1; margin-bottom: 0; }
+  .rx > .title { grid-column: 1/-1; margin-bottom: 2px; }
+  .rx > .rx-patient-section { grid-column: 1; grid-row: 3; }
+  .rx > .rx-medication-section { grid-column: 1; grid-row: 4; }
+  .rx > .rx-ux-safety { grid-column: 2; grid-row: 3 / span 2; position: sticky; top: 0; margin: 0; max-height: calc(100dvh - 80px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  .rx > .rx-patient-section, .rx > .rx-medication-section { margin-bottom: 14px; }
+}
+/* Sobrescreve somente no desktop a âncora absoluta de marca do Figma móvel. */
+@media (min-width: 900px) {
+  .auth-phone .login-figma, .auth-phone .register-screen { padding: 48px clamp(36px,7vw,120px) !important; }
+  .auth-phone .login-figma .login-logo, .auth-phone .register-screen .register-logo {
+    position: relative !important; inset: auto !important; transform: none !important;
+    margin: 0 !important; width: min(330px,100%) !important; max-width: 100% !important; height: 95px !important;
+  }
+  .auth-phone .register-screen .back.back-light { top: 16px !important; left: 20px !important; }
+  .rx-ux-heading { flex-wrap: wrap; }
+  .rx-ux-count { white-space: normal; max-width: 100%; text-align: left; }
+  .clinical-alert-name { font-size: 14px; }
+  .clinical-alert-effect, .clinical-alert-extra, .clinical-alert-toggle { font-size: 13px; }
+  .clinical-alert-severity, .clinical-alert-source { font-size: 12px; }
+}

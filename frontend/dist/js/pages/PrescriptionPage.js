@@ -365,7 +365,7 @@ export class PrescriptionPage extends React.Component {
             React.createElement("div", { className: "rx" },
                 React.createElement("button", { className: "back", type: "button", onClick: () => this.props.onNavigate('dashboard') }, "\u2039"),
                 React.createElement("h1", { className: "title" }, "Nova prescri\u00E7\u00E3o"),
-                React.createElement("div", { className: "card section" },
+                React.createElement("div", { className: "card section rx-patient-section" },
                     React.createElement("label", { className: "label" }, "Paciente"),
                     React.createElement('input', {
                         className:'input', type:'search', value:this.state.patientQuery || '',
@@ -404,7 +404,7 @@ export class PrescriptionPage extends React.Component {
                         React.createElement('div', {className:'clinical-rx-line'},React.createElement('strong',null,'Condições: '),(patient.conditions||[]).join(', ') || 'Não registradas'),
                         React.createElement('div', {className:'clinical-rx-line'},React.createElement('strong',null,'Alergias: '),(patient.allergies||[]).join(', ') || (patient.allergy_status === 'nenhuma'?'Negadas pelo paciente':'Não investigadas')),
                         React.createElement('div', {className:'clinical-rx-line'},React.createElement('strong',null,'Em uso: '),(patient.active_medications||[]).map(id=>this.props.medications.find(m=>m.id===id)?.generic_name).filter(Boolean).join(', ') || 'Não registrados'))),
-                React.createElement("div", { className: "card section" },
+                React.createElement("div", { className: "card section rx-medication-section" },
                     React.createElement("div", {className:'rx-medication-heading'},
                         React.createElement("label", { className: "label" }, "Medicamentos"),
                         React.createElement("span", {className:'rx-medication-count'}, countWord(this.props.items.length,'selecionado','selecionados'))),

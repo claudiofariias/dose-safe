@@ -1,0 +1,61 @@
+test_dentro_da_referencia_numerica (test_motor_revisao.TestMotorClinico.test_dentro_da_referencia_numerica) ... ok
+test_dose_abaixo_da_referencia (test_motor_revisao.TestMotorClinico.test_dose_abaixo_da_referencia) ... ok
+test_dose_acima_da_referencia (test_motor_revisao.TestMotorClinico.test_dose_acima_da_referencia) ... ok
+test_idade_ou_frequencia_nao_contemplada (test_motor_revisao.TestMotorClinico.test_idade_ou_frequencia_nao_contemplada) ... ok
+test_interface_profissional_removida (test_motor_revisao.TestMotorClinico.test_interface_profissional_removida) ... ok
+test_legado_aprovada_continua_compativel (test_motor_revisao.TestMotorClinico.test_legado_aprovada_continua_compativel) ... ok
+test_limite_diario (test_motor_revisao.TestMotorClinico.test_limite_diario) ... ok
+test_rascunho_nao_ativa_regra (test_motor_revisao.TestMotorClinico.test_rascunho_nao_ativa_regra) ... ok
+test_referencia_documentada_sem_profissional (test_motor_revisao.TestMotorClinico.test_referencia_documentada_sem_profissional) ... ok
+test_registro_indicacao_apresentacao_sem_correspondencia (test_motor_revisao.TestMotorClinico.test_registro_indicacao_apresentacao_sem_correspondencia) ... ok
+test_regra_incompleta_rejeitada (test_motor_revisao.TestMotorClinico.test_regra_incompleta_rejeitada) ... ok
+test_regra_mgkg_requer_peso (test_motor_revisao.TestMotorClinico.test_regra_mgkg_requer_peso) ... ok
+test_sem_data_da_fonte_nao_ativa_regra (test_motor_revisao.TestMotorClinico.test_sem_data_da_fonte_nao_ativa_regra) ... ok
+test_sem_regra_nao_verificada (test_motor_revisao.TestMotorClinico.test_sem_regra_nao_verificada) ... ok
+test_status_nao_documentado_nunca_ativa (test_motor_revisao.TestMotorClinico.test_status_nao_documentado_nunca_ativa) ... ok
+test_inclui_dose_dispensa_e_regras_pendentes (test_pdf_prescricao.TestePdfPrescricao.test_inclui_dose_dispensa_e_regras_pendentes) ... ok
+test_migracao_nao_destrutiva_em_banco_existente (test_pdf_prescricao.TestePdfPrescricao.test_migracao_nao_destrutiva_em_banco_existente) ... ok
+test_multiplos_alertas_geram_paginacao (test_pdf_prescricao.TestePdfPrescricao.test_multiplos_alertas_geram_paginacao) ... ok
+test_registro_antigo_nao_inventa_peso_ou_resultado (test_pdf_prescricao.TestePdfPrescricao.test_registro_antigo_nao_inventa_peso_ou_resultado) ... ok
+test_100_medicamentos_preservados (test_pre_revisao.PreRevisaoTest.test_100_medicamentos_preservados) ... ok
+test_associacao_medicamentosa_nao_e_monofarmaco (test_pre_revisao.PreRevisaoTest.test_associacao_medicamentosa_nao_e_monofarmaco) ... ok
+test_dipirona_conversao_valores_publicados (test_pre_revisao.PreRevisaoTest.test_dipirona_conversao_valores_publicados) ... ok
+test_evidencia_nao_e_aprovacao (test_pre_revisao.PreRevisaoTest.test_evidencia_nao_e_aprovacao) ... ok
+test_dipirona_comprimido_adulto_compara_sem_afirmar_seguranca (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_comprimido_adulto_compara_sem_afirmar_seguranca) ... ok
+test_dipirona_comprimido_limite_de_dose (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_comprimido_limite_de_dose) ... ok
+test_dipirona_comprimido_pediatrico_nao_compara (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_comprimido_pediatrico_nao_compara) ... ok
+test_dipirona_comprimido_quatro_quatro_ultrapassa_tomadas (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_comprimido_quatro_quatro_ultrapassa_tomadas) ... ok
+test_dipirona_solução_50_pediatrica_faixa_peso (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_solução_50_pediatrica_faixa_peso) ... ok
+test_dipirona_solução_adulto_e_dia (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_solução_adulto_e_dia) ... ok
+test_dipirona_solução_rejeita_peso_intermediario_sem_interpolacao (test_referencias_orientativas.TesteReferenciasOrientativas.test_dipirona_solução_rejeita_peso_intermediario_sem_interpolacao) ... ok
+test_indicacao_nao_suportada_ou_ausente (test_referencias_orientativas.TesteReferenciasOrientativas.test_indicacao_nao_suportada_ou_ausente) ... ok
+test_js_pages_syntax_and_singular_plural (test_referencias_orientativas.TesteReferenciasOrientativas.test_js_pages_syntax_and_singular_plural) ... ok
+test_nao_estende_para_concentracoes_ou_formas_nao_cobertas (test_referencias_orientativas.TesteReferenciasOrientativas.test_nao_estende_para_concentracoes_ou_formas_nao_cobertas) ... ok
+test_paracetamol_adulto_max_por_dose (test_referencias_orientativas.TesteReferenciasOrientativas.test_paracetamol_adulto_max_por_dose) ... ok
+test_paracetamol_limites_especificos_de_idade_e_peso (test_referencias_orientativas.TesteReferenciasOrientativas.test_paracetamol_limites_especificos_de_idade_e_peso) ... ok
+test_paracetamol_solução_pediatrica_mgkg (test_referencias_orientativas.TesteReferenciasOrientativas.test_paracetamol_solução_pediatrica_mgkg) ... ok
+test_pediatrico_sem_indicacao_dipirona_acima_do_teto (test_referencias_orientativas.TesteReferenciasOrientativas.test_pediatrico_sem_indicacao_dipirona_acima_do_teto) ... ok
+test_pediatrico_sem_indicacao_paracetamol_acima_do_teto (test_referencias_orientativas.TesteReferenciasOrientativas.test_pediatrico_sem_indicacao_paracetamol_acima_do_teto) ... ok
+test_prioridade_dos_status_sem_inventar_regra_clinica (test_referencias_orientativas.TesteReferenciasOrientativas.test_prioridade_dos_status_sem_inventar_regra_clinica) ... ok
+test_sem_indicacao_adulto_teto_continua_bloqueante (test_referencias_orientativas.TesteReferenciasOrientativas.test_sem_indicacao_adulto_teto_continua_bloqueante) ... ok
+test_sem_indicacao_nao_extrapola_apresentacao_ou_peso (test_referencias_orientativas.TesteReferenciasOrientativas.test_sem_indicacao_nao_extrapola_apresentacao_ou_peso) ... ok
+test_sem_indicacao_nao_faz_comparacao_completa (test_referencias_orientativas.TesteReferenciasOrientativas.test_sem_indicacao_nao_faz_comparacao_completa) ... ok
+test_catalogo_100_sem_fontes_nao_inventa_regras (test_sincronizar_anvisa.TesteAnvisa.test_catalogo_100_sem_fontes_nao_inventa_regras) ... ok
+test_csv_local_com_separador_e_acentos (test_sincronizar_anvisa.TesteAnvisa.test_csv_local_com_separador_e_acentos) ... ok
+test_importacao_pdf_profissional_sem_ativar_regra (test_sincronizar_anvisa.TesteAnvisa.test_importacao_pdf_profissional_sem_ativar_regra) ... <frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fcefa46a6b0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fcefa88fb50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_nomes_com_acentos_e_sais (test_sincronizar_anvisa.TesteAnvisa.test_nomes_com_acentos_e_sais) ... ok
+test_secao_pendente_nao_e_regra (test_sincronizar_anvisa.TesteAnvisa.test_secao_pendente_nao_e_regra) ... ok
+test_100_fichas_pendentes (test_ux_catalogo.TesteUXCatalogo.test_100_fichas_pendentes) ... ok
+test_interface_indicacao_e_registro_opcional (test_ux_catalogo.TesteUXCatalogo.test_interface_indicacao_e_registro_opcional) ... ok
+test_registros_nao_ativam_regras_clinicas (test_ux_catalogo.TesteUXCatalogo.test_registros_nao_ativam_regras_clinicas) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.495s
+
+OK
+100 medicamentos inventariados; 0 com registro(s) candidato(s); 0 bulas extraídas; 0 regras clínicas ativadas.
+Saídas: /tmp/tmpzu3u2tyw

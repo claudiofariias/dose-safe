@@ -1,0 +1,1 @@
+Tentativa de navegação em Chromium/Playwright: bloqueada pelo ambiente, Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR (URL local). Nenhuma tela foi renderizada; nenhum resultado E2E foi considerado aprovado.

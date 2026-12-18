@@ -1,0 +1,7 @@
+Arquitetura modular DoseSafe 1.9.0 — 17/12/2026
+APP_VERSION = 1.9.0, SCHEMA_VERSION = 1 (inalteradas).
+Rotas HTTP exatas preservadas: 18; caminhos idênticos ao pacote anterior.
+Arquivos protegidos comparados byte a byte e preservados: 54 (inclui frontend, motores, regras, dados e PDF).
+Total de testes originais após refatoração: 36 + 50 = 86 aprovados.
+Teste adicional em produção local: aprovado, com API, PDF, bloqueios e persistência no mesmo arquivo SQLite.
+Depuração de interface em navegador e hospedagem Render remota: não homologadas neste ambiente.

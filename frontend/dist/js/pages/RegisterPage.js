@@ -90,7 +90,12 @@ export class RegisterPage extends React.Component {
             React.createElement("section", { className: "login register-screen" },
                 React.createElement("img", { className: "auth-texture", src: assets.splashBackground, alt: "", "aria-hidden": "true" }),
                 React.createElement("button", { className: "back back-light", type: "button", onClick: backAction, "aria-label": "Voltar" }, "\u2039"),
-                React.createElement(BrandLogo, { variant: "login", className: "register-logo" }),
+                React.createElement("div", { className: "auth-brand-panel" },
+                    React.createElement(BrandLogo, { variant: "login", className: "register-logo" }),
+                    React.createElement("div", { className: "auth-desktop-intro" },
+                        React.createElement("h1", null, "Conferência de prescrições"),
+                        React.createElement("p", null, "Organize pacientes, registre prescrições simuladas e revise os alertas das regras disponíveis."),
+                        React.createElement("small", null, "Protótipo acadêmico · versão 1.9.0 · não destinado ao uso assistencial."))),
                 this.state.step === 1 ? this.renderProfileStep() : this.renderCredentialsStep())));
     }
 }

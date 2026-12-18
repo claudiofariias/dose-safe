@@ -6,7 +6,7 @@ export function AppShell(props) {
     if (props.className) {
         classes.push(props.className);
     }
-    return (React.createElement("div", { className: "phone app-phone" },
+    return (React.createElement("div", { className: "phone app-phone route-" + (props.route || "dashboard") + (nav ? "" : " no-nav") },
         React.createElement("section", { className: classes.join(' ') },
             React.createElement("div", { className: "logo-mini", "aria-label": "Dose Safe" },
                 React.createElement(BrandLogo, { variant: "mark" })),

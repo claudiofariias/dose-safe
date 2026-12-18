@@ -1,0 +1,17 @@
+catalog_100.json 100 
+interaction_examples.json 23 Counter({'grave': 18, 'moderado': 3, 'contraindicado': 2})
+condition_rules.json 5 
+anvisa/regras_clinicas.json 0 
+SEM ALTERAÇÃO: config.py 10c0db8c5f3fdf2c15fedf5a39bbffb66f203d6645fd5493f62b30c3b23e31b6
+SEM ALTERAÇÃO: analysis.py d145ffaf10ccc5ed6bc600bad7311aae8dbb7f82d4d2c3b62aedbbac76acf1c6
+SEM ALTERAÇÃO: clinical_rules.py 29b17f985dbf423a666c958eb0bc455a1115593a9b5a5d4725aeceb31adbd992
+SEM ALTERAÇÃO: dose_reference_screening.py 914fb18a3dec683f1862f56824bc88072125850b5f742b6bc3b2e5ff8cbfa58d
+SEM ALTERAÇÃO: receipt_pdf.py c434374565b11a846fc7a37bb1fb093e4b74965956c74561d3aeb99bd3552444
+SEM ALTERAÇÃO: validators.py f58f4cafa1fab786280a17995041010fae0dfb28ca1499bd501c487ee6c249f1
+SEM ALTERAÇÃO: security.py ee09b83207bc4815a3bd1d21c15d07cd757698bb1d1670c314d99b81293b56ba
+SEM ALTERAÇÃO: common.py 53444272094713f35e930c0758b622bc50e97a2bd256281da53529b2896c9f32
+SEM ALTERAÇÃO: catalog_100.json d77e451224a16a58d9b09312ce139b71b17e353f63e5d1fa3338da9006da89ec
+SEM ALTERAÇÃO: interaction_examples.json c4a73d1d743db5db2f92e707107fd03686eb5ce2f7286acc854fa209897a1126
+SEM ALTERAÇÃO: condition_rules.json ee7d6a62826de543f6472c3b1940073d9c61e7695dca5505d71f8a4d10cc43a2
+SEM ALTERAÇÃO: anvisa/regras_clinicas.json 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+SEM ALTERAÇÃO: suítes originais tests/ e anvisa/test_*.py

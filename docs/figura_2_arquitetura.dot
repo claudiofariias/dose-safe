@@ -1,0 +1,30 @@
+digraph DoseSafe {
+  graph [
+    rankdir=TB, bgcolor="white", pad=0.20, nodesep=0.60, ranksep=0.45,
+    fontname="DejaVu Sans", fontsize=12,
+    label="Arquitetura do DoseSafe 1.9.0\nMonólito modular em camadas",
+    labelloc=t, labeljust=c
+  ];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+        color="#335273", penwidth=1.3, fillcolor="#F4F8FD", margin="0.18,0.12"];
+  edge [color="#476681", penwidth=1.2, arrowsize=0.7, fontname="DejaVu Sans", fontsize=8];
+
+  ui [label="APRESENTAÇÃO\nReact + CSS responsivo\nfrontend/dist/"];
+  http [label="INTERFACE HTTP\napp/interfaces/http.py"];
+  application [label="APLICAÇÃO\napp/application/prescriptions.py\nTriagem • análise • confirmação"];
+  domain [label="REGRAS DE DOMÍNIO\nanalysis.py · clinical_rules.py\ndose_reference_screening.py · validators.py"];
+  repo [label="INFRAESTRUTURA\napp/infrastructure/sqlite_store.py\nprescription_repository.py"];
+  json [label="BASE DE CONHECIMENTO\nJSON: catálogo e regras", fillcolor="#F6F7F8"];
+  db [label="ARMAZENAMENTO\nSQLite", fillcolor="#F6F7F8"];
+
+  ui -> http [label="HTTP/JSON"];
+  http -> application;
+  application -> domain;
+  application -> repo;
+  domain -> json [label="consulta às regras"];
+  repo -> db [label="persistência"];
+  {rank=same; domain; repo;}
+  {rank=same; json; db;}
+  domain -> repo [style=invis];
+  json -> db [style=invis];
+}
